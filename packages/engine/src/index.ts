@@ -91,7 +91,7 @@ export {
   SDR_RGB_TO_BT709_FILTER,
   SDR_RGB_TO_TAGGED_BT709_FILTER,
 } from "./utils/sdrCaptureColor.js";
-export { SourceFileChangedError } from "./utils/sourceFileChanged.js";
+export { SourceFileChangedError, SourceFilesError } from "./utils/sourceFileChanged.js";
 export { beginFrameRunsOn } from "./services/beginFramePlatform.js";
 export {
   DEFAULT_VP9_CPU_USED,
@@ -123,6 +123,8 @@ export {
   closeBrowserPool,
   resolveHeadlessShellPath,
   resolveBrowserGpuMode,
+  isSoftwareWebGlRenderer,
+  openHardwareWebGlPage,
   probedHardwareGpu,
   buildChromeArgs,
   DISABLE_FRAME_RATE_LIMIT_FLAG,
@@ -177,6 +179,7 @@ export {
   percentileOf,
   prepareCaptureSessionForReuse,
   deriveBeginFrameProbeTimeTicks,
+  BeginFrameWarmupError,
   type CaptureSession,
   isTransientBrowserError,
   isMemoryExhaustionError,
@@ -192,8 +195,13 @@ export {
   applyVideoMetadataHints,
   readChromeCpuSeconds,
 } from "./services/frameCapture.js";
-export { ownerFilesOf, RENDER_FOLDERS, withOwnerFiles } from "./services/ownerFiles.js";
-export { pageText, urlsIn } from "./utils/withoutFileNames.js";
+export {
+  ownerFilesOf,
+  RENDER_FOLDERS,
+  withOwnerFiles,
+  withOwnerPaths,
+} from "./services/ownerFiles.js";
+export { pageText, shownFile, shownText, urlsIn } from "./utils/withoutFileNames.js";
 export { answerPageDialogs } from "./services/openPage.js";
 export {
   CaptureFailure,
@@ -252,6 +260,7 @@ export {
   encodeFramesChunkedConcat,
   muxVideoWithAudio,
   applyFaststart,
+  mp4IndexRoom,
   packageHls,
   detectGpuEncoder,
   getCachedGpuEncoder,
@@ -321,6 +330,7 @@ export {
   FrameLookupTable,
   analyzeClipMediaFit,
   classifyVideoExtractionError,
+  videoExtractionSourceLabel,
   isVideoSourceExtractionError,
   runVideoExtractionWithRetry,
   safeVideoExtractionSourceIdentity,
@@ -471,6 +481,7 @@ export {
   PROBE_FACTS_VERSION,
   buildProbeFactsText,
   probeMediaProfile,
+  isMediaInputRejected,
   isStructurallyIncompletePngError,
   runFfprobe,
   analyzeKeyframeIntervals,
